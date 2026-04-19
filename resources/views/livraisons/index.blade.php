@@ -18,7 +18,8 @@
                             <tr>
                                 <th>#</th>
                                 <th>Produit</th>
-                                <th>Client(Adresse)/(Numéro Tel)/(E-mail)</th>
+                                <th>Client/(E-mail)</th>
+                                {{-- (Adresse)/(Numéro Tel) --}}
                                 <th>Ville (Code Postal)</th>
                                 <th>Véhicule (Type de Transport)</th>
                                 <th>Date de Livraison</th>
@@ -32,8 +33,8 @@
                                     <td class="py-1">{{ $livraison->id }}</td>
                                     <td>{{ $livraison->produit->name ?? 'Produit non disponible' }}</td>
                                     <td>{{ $livraison->client ? $livraison->client->name : 'Pas de client' }}
-                                        ({{ $livraison->client ? $livraison->client->adresse : 'Pas de adresse' }})
-                                        ({{ $livraison->client ? $livraison->client->numero : 'Pas de numero' }})
+                                        {{-- ({{ $livraison->client ? $livraison->client->adresse : 'Pas de adresse' }})
+                                        ({{ $livraison->client ? $livraison->client->numero : 'Pas de numero' }}) --}}
                                         ({{ $livraison->client ? $livraison->client->email : 'Pas  de email' }})
                                     </td>
                                     <td>

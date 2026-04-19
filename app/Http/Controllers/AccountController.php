@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Role;
 use App\Models\Client;
 use App\Models\Vendeur;
+use App\Models\Category;
 use Illuminate\Http\Request;
 use App\Models\User; // Assurez-vous d'importer le modèle User
 use Illuminate\Support\Facades\Hash;
@@ -23,58 +24,82 @@ class AccountController extends Controller
     public function register()
     {
         $roles = Role::all();
-        return view("account.register", compact("roles"));
+        $categories = Category::all();
+        return view("account.register", compact("roles", "categories"));
     }
 
-    // Gérer l'inscription
     public function storeRegister(Request $request)
-    {
-        // Validation des données
-        $validator = Validator::make($request->all(), [
-            'name' => 'required|string|max:255',
-            'numero' => 'required|string|max:255',
-            'adresse' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:8|confirmed',
-            'role_id' => 'required|exists:roles,id', // Validation pour role_id
-        ]);
+{
+    // Validation des données
+    $validator = Validator::make($request->all(), [
+        'name' => 'required|string|max:255',
+        'numero' => 'required|string|max:255',
+        'adresse' => 'required|string|max:255',
+        'email' => 'required|string|email|max:255|unique:users',
+        'password' => 'required|string|min:8|confirmed',
+        'role_id' => 'required|exists:roles,id',
+        'categories_id' => 'array',
+        'categories_id.*' => 'exists:categories,id',
+        'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048'
+    ]);
 
-        if ($validator->fails()) {
-            return redirect()->route('register')
-                ->withErrors($validator)
-                ->withInput();
-        }
+    if ($validator->fails()) {
+        return redirect()->route('register')
+            ->withErrors($validator)
+            ->withInput();
+    }
 
-        // Création de l'utilisateur avec role_id
-        $user = User::create([
+    // Création de l'utilisateur avec role_id
+    $data = [
+        'name' => $request->name,
+        'email' => $request->email,
+        'password' => Hash::make($request->password),
+        'role_id' => $request->role_id,
+    ];
+
+    if ($request->hasFile('image')) {
+        $file = $request->file('image');
+        $path = $file->store('profile_images', 'public');
+        $data['image'] = $path;
+    }
+
+    // Créer l'utilisateur
+    $user = User::create($data);
+
+    // Ajout dans la table vendeurs ou clients en fonction du rôle
+    if ($request->role_id == 1) { // Assurez-vous que 1 correspond au rôle 'Vendeur'
+        $vendeur = Vendeur::create([
             'name' => $request->name,
             'email' => $request->email,
-            'password' => Hash::make($request->password), // Hachage du mot de passe
-            'role_id' => $request->role_id, // Assigner le rôle
+            'adresse' => $request->adresse ?? '',
+            'numero' => $request->numero ?? '',
+            'roles_id' => $request->role_id,
         ]);
 
-        // Ajout dans la table vendeurs ou clients en fonction du rôle
-        if ($request->role_id == 1) { // Assurez-vous que 2 correspond au rôle 'Vendeur'
-            Vendeur::create([
-                'name' => $request->name,
-                'email' => $request->email,
-                'adresse' => $request->adresse ?? '', // Ajoutez d'autres champs si nécessaire
-                'numero' => $request->numero ?? '',
-                'roles_id' => $request->role_id,
-            ]);
-        } elseif ($request->role_id == 3) { // Assurez-vous que 3 correspond au rôle 'Clients'
-            Client::create([
-                'name' => $request->name,
-                'email' => $request->email,
-                'adresse' => $request->adresse ?? '', // Ajoutez d'autres champs si nécessaire
-                'numero' => $request->numero ?? '',
-                'roles_id' => $request->role_id,
-            ]);
-        }
+        // Mettre à jour l'utilisateur avec l'ID du vendeur
+        $user->update(['vendeurs_id' => $vendeur->id]);
+    } elseif ($request->role_id == 3) { // Assurez-vous que 3 correspond au rôle 'Clients'
+        $client = Client::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'adresse' => $request->adresse ?? '',
+            'numero' => $request->numero ?? '',
+            'roles_id' => $request->role_id,
+            'categories_id' => json_encode($request->categories_id),
+        ]);
 
-        // Redirection après l'inscription
-        return redirect()->route('login')->with('success', 'Votre compte a été créé avec succès ! Vous pouvez vous connecter.');
+        // Mettre à jour l'utilisateur avec l'ID du client
+        $user->update(['clients_id' => $client->id]);
     }
+
+    // Redirection après l'inscription
+    return redirect()->route('login')->with('success', 'Votre compte a été créé avec succès ! Vous pouvez vous connecter.');
+}
+
+
+
+
+
 
 
     // Gérer la connexion
@@ -88,8 +113,16 @@ class AccountController extends Controller
 
         // Tentative de connexion
         if (Auth::attempt($credentials)) {
-            // Si la connexion réussit, redirection vers la page d'accueil
-            return redirect()->intended('/dashboard')->with('success', 'Vous êtes connecté avec succès.');
+            // Si la connexion réussit, récupérez le rôle de l'utilisateur
+            $user = Auth::user();
+            $role = $user->role; // Assurez-vous que la relation user-role est correctement configurée
+
+            // Redirection en fonction du rôle de l'utilisateur
+            if ($role->role == 'Vendeur' || $role->role == 'Clients') {
+                return redirect()->route('front')->with('success', 'Vous êtes connecté avec succès.');
+            } else {
+                return redirect()->intended('/dashboard')->with('success', 'Vous êtes connecté avec succès.');
+            }
         }
 
         // Si la connexion échoue, redirection vers la page de connexion avec un message d'erreur
@@ -97,6 +130,28 @@ class AccountController extends Controller
             'email' => 'Les informations d\'identification fournies ne correspondent pas à nos enregistrements.',
         ]);
     }
+
+    public function updateProfile(Request $request, $id)
+    {
+    $request->validate([
+        'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+    ]);
+
+    $user = User::findOrFail($id);
+
+    if ($request->hasFile('image')) {
+        $file = $request->file('image');
+        $path = $file->store('profile_images', 'public');
+        $data['image'] = $path;
+
+        $user->update(['image' => $data['image']]);
+    }
+
+    return redirect()->route('profile.show', ['id' => $id])->with('success', 'Image de profil mise à jour avec succès!');
+}
+
+
+
 
 
 }

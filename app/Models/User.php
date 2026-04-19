@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -22,6 +21,9 @@ class User extends Authenticatable
         'email',
         'password',
         'role_id',
+        'image',
+        'clients_id',
+        'vendeurs_id',
     ];
 
     /**
@@ -44,15 +46,36 @@ class User extends Authenticatable
         'password' => 'hashed',
     ];
 
+    /**
+     * Get the role associated with the user.
+     */
     public function role()
     {
         return $this->belongsTo(Role::class, 'role_id');
     }
 
-    public function vendeur()
+    /**
+     * Get the vendeur associated with the user.
+     */
+    public function client()
     {
-        return $this->belongsTo(Vendeur::class, 'vendeur_id');
+        return $this->belongsTo(Client::class, 'clients_id');
     }
 
+    // public function vendeur()
+    // {
+    //     return $this->belongsTo(Vendeur::class, 'vendeurs_id');
+    // }
+    public function vendeur()
+    {
+        return $this->belongsTo(Vendeur::class, 'vendeurs_id');
+    }
 
+    /**
+     * Get the category associated with the user.
+     */
+    public function category()
+    {
+        return $this->belongsTo(Category::class, 'categorie_id');
+    }
 }

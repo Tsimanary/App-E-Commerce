@@ -59,17 +59,6 @@
                         </select>
                     </div>
 
-                    <!-- Champ de sélection du vendeur -->
-                    <label class="col-sm-3 col-form-label">Vendeur</label>
-                    <select name="vendeur_id" class="form-control" required>
-                        <option value="">--Sélectionnez un vendeur--</option>
-                        @foreach ($vendeurs as $vendeur)
-                            <option value="{{ $vendeur->id }}"
-                                {{ $commande->vendeur_id == $vendeur->id ? 'selected' : '' }}>{{ $vendeur->name }}
-                            </option>
-                        @endforeach
-                    </select>
-
                     <!-- Champ pour la date de commande -->
                     <div class="form-group">
                         <label class="col-sm-3 col-form-label">Date de Commande</label>

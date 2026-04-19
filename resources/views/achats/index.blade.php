@@ -18,7 +18,6 @@
                             <tr>
                                 <th>#</th>
                                 <th>Produit</th>
-                                <th>Client</th>
                                 <th>Date d'achat</th>
                                 <th>Quantité</th>
                                 <th>Prix Unitaire</th>
@@ -31,7 +30,6 @@
                                 <tr>
                                     <td class="py-1">{{ $achat->id }}</td>
                                     <td>{{ $achat->produit->name ?? 'Produit non disponible' }}</td>
-                                    <td>{{ $achat->client ? $achat->client->name : 'Pas de client' }}</td>
                                     <td>{{ $achat->created_at->format('d/m/y') }}</td>
                                     <td>{{ $achat->quantity }}</td>
                                     <!-- Prix Unitaire avec Devise -->

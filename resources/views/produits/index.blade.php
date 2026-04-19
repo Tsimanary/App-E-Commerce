@@ -39,11 +39,11 @@
                                         @endif
                                     </td>
                                     <td>{{ $product->name }}</td>
-                                    <td>{{ $product->desc }}</td>
+                                    <td>{{ $product->description }}</td>
                                     <td>{{ $product->category ? $product->category->designation : 'Pas de catégorie' }}</td>
                                     <td>{{ $product->type ? $product->type->type : 'Pas de type' }}</td>
                                     <td>
-                                        {{ $product->prixUnit }}
+                                        {{ $product->prix_unit }}
                                         {{ $product->devise
                                             ? ($product->devise->name == 'Ariary'
                                                 ? 'Ar'

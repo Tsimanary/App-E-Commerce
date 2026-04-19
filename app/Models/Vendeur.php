@@ -43,9 +43,9 @@ class Vendeur extends Model
         return $this->hasMany(Stock::class,'vendeur_id');
     }
 
-    public function users()
+    public function user()
     {
-        return $this->hasMany(User::class);
+        return $this->hasOne(User::class, 'vendeurs_id');
     }
 
 }

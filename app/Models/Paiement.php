@@ -13,7 +13,8 @@ class Paiement extends Model
         'statusPaiement',
         'products_id',
         'clients_id',
-        'achats_id'
+        'achats_id',
+        'totalPaiement',
 
     ];
 

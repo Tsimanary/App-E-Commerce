@@ -54,20 +54,6 @@
                         @enderror
                     </div>
 
-                    <!-- Champ de sélection du vendeur -->
-                    <div class="form-group">
-                        <label for="vendeur_id">Vendeur</label>
-                        <select name="vendeur_id" id="vendeur_id" class="form-control" required>
-                            <option value="">--Sélectionnez un vendeur--</option>
-                            @foreach ($vendeurs as $vendeur)
-                                <option value="{{ $vendeur->id }}">{{ $vendeur->name }}</option>
-                            @endforeach
-                        </select>
-                        @error('vendeur_id')
-                            <div class="text-danger">{{ $message }}</div>
-                        @enderror
-                    </div>
-
                     <!-- Champ pour la date de commande -->
                     <div class="form-group">
                         <label for="dateCommande">Date de Commande</label>

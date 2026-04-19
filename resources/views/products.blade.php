@@ -43,7 +43,7 @@
         }
 
         .btn-primary:hover {
-            background-color: #0056b3;
+            background-color: #7ab159;
             /* Une nuance plus sombre pour l'effet de survol */
         }
 
@@ -53,7 +53,7 @@
             height: 15px;
             line-height: 15px;
             border-radius: 50%;
-            background-color: #fe980f;
+            background-color: #7ab159;
             /* Changez cette couleur si nécessaire */
             color: white;
             text-align: center;
@@ -72,166 +72,7 @@
 </head><!--/head-->
 
 <body>
-    <header id="header"><!--header-->
-        <div class="header_top"><!--header_top-->
-            <div class="container">
-                <div class="row">
-                    <div class="col-sm-6">
-                        <div class="contactinfo">
-                            <ul class="nav nav-pills">
-                                <li><a href="#"><i class="fa fa-phone"></i> +261 45 102 68</a></li>
-                                <li><a href="#"><i class="fa fa-envelope"></i> shop@contact.com</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="social-icons pull-right">
-                            <ul class="nav navbar-nav">
-                                <li><a href="#"><i class="fa fa-facebook"></i></a></li>
-                                <li><a href="#"><i class="fa fa-twitter"></i></a></li>
-                                <li><a href="#"><i class="fa fa-linkedin"></i></a></li>
-                                <li><a href="#"><i class="fa fa-dribbble"></i></a></li>
-                                <li><a href="#"><i class="fa fa-google-plus"></i></a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div><!--/header_top-->
-
-        <div class="header-middle"><!--header-middle-->
-            <div class="container">
-                <div class="row">
-                    <div class="col-sm-4">
-                        <div class="logo pull-left">
-                            <a href="index.html"><img src="images/home/logo.png" alt="" /></a>
-                        </div>
-                        <div class="btn-group pull-right">
-                            <div class="btn-group">
-                                <button type="button" class="btn btn-default dropdown-toggle usa"
-                                    data-toggle="dropdown">
-                                    USA
-                                    <span class="caret"></span>
-                                </button>
-                                <ul class="dropdown-menu">
-                                    <li><a href="#">Canada</a></li>
-                                    <li><a href="#">UK</a></li>
-                                </ul>
-                            </div>
-
-                            <div class="btn-group">
-                                <button type="button" class="btn btn-default dropdown-toggle usa"
-                                    data-toggle="dropdown">
-                                    DEVISES
-                                    <span class="caret"></span>
-                                </button>
-                                <ul class="dropdown-menu">
-                                    @foreach ($devises as $device)
-                                        <li><a href="#">{{ $device->name }}</a></li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-8">
-                        <div class="shop-menu pull-right">
-                            <ul class="nav navbar-nav">
-                                @auth
-                                    <li class="dropdown">
-                                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button"
-                                            aria-haspopup="true" aria-expanded="false">
-                                            <div class="account-circle">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
-                                            </div> <span class="caret"></span>
-                                        </a>
-                                        <ul class="dropdown-menu">
-                                            <li><a href="{{ route('dashboard') }}"><i class="fa fa-user"></i> Profile</a>
-                                            </li>
-                                            <li><a href="#"><i class="fa fa-cog"></i> Settings</a></li>
-                                            <li> <a href="{{ route('logout') }}"
-                                                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                                                    <i class="fa fa-sign-out"></i> Logout </a> </li>
-                                            <form id="logout-form" action="{{ route('logout') }}" method="POST"
-                                                style="display: none;"> @csrf </form>
-                                        </ul>
-                                    </li>
-                                @else
-                                    <li><a href="{{ route('login') }}"><i class="fa fa-lock"></i> Login</a></li>
-                                @endauth
-                                <li><a href="#"><i class="fa fa-star"></i> Wishlist</a></li>
-                                <li><a href="checkout.html"><i class="fa fa-crosshairs"></i> Checkout</a></li>
-                                <li>
-                                    <a href="#" data-toggle="modal" data-target="#cartModal">
-                                        <i class="fa fa-shopping-cart"></i> Cart <span
-                                            id="cart-count">{{ Cart::getContent()->count() }}</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </div><!--/header-middle-->
-
-        <div class="header-bottom"><!--header-bottom-->
-            <div class="container">
-                <div class="row">
-                    <div class="col-sm-9">
-                        <div class="navbar-header">
-                            <button type="button" class="navbar-toggle" data-toggle="collapse"
-                                data-target=".navbar-collapse">
-                                <span class="sr-only">Toggle navigation</span>
-                                <span class="icon-bar"></span>
-                                <span class="icon-bar"></span>
-                                <span class="icon-bar"></span>
-                            </button>
-                        </div>
-                        <div class="mainmenu pull-left">
-                            <ul class="nav navbar-nav collapse navbar-collapse">
-                                <li><a href="{{ route('front')}}" class="">Acceuil</a></li>
-                                <li><a href="{{ route('all.products')}}" class="active">Produits</a></li>
-                                <!-- Modal du panier -->
-
-                                <div class="modal fade" id="cartModal" tabindex="-1"
-                                    aria-labelledby="cartModalLabel" aria-hidden="true">
-                                    <div class="modal-dialog">
-                                        <div class="modal-content">
-                                            <div class="modal-header">
-                                                <h5 class="modal-title" id="cartModalLabel">Votre Panier</h5>
-                                                <button type="button" class="close" data-dismiss="modal"
-                                                    aria-label="Close">
-                                                    <span aria-hidden="true">&times;</span>
-                                                </button>
-                                            </div>
-                                            <div class="modal-body">
-                                                <ul class="list-group" id="cart-items">
-                                                    <!-- Les articles du panier seront ajoutés ici via AJAX -->
-                                                </ul>
-                                                <div class="mt-3">
-                                                    <h4>Total : <span id="cart-total">0</span></h4>
-                                                </div>
-                                            </div>
-                                            <div class="modal-footer d-flex">
-                                                <a type="button" class="btn btn-primary">Payement</a>
-                                            </div>
-
-                                        </div>
-                                    </div>
-                                </div>
-                                <li><a href="contact-us.html">Contact</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="col-sm-3">
-                        <div class="search_box pull-right">
-                            <input type="text" placeholder="Search" />
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div><!--/header-bottom-->
-    </header><!--/header-->
+    @include('header')
 
     <section id="slider"><!--slider-->
         <div class="container">
@@ -242,6 +83,8 @@
                             <li data-target="#slider-carousel" data-slide-to="0" class="active"></li>
                             <li data-target="#slider-carousel" data-slide-to="1"></li>
                             <li data-target="#slider-carousel" data-slide-to="2"></li>
+                            <li data-target="#slider-carousel" data-slide-to="3"></li>
+                            <li data-target="#slider-carousel" data-slide-to="4"></li>
                         </ol>
 
                         <div class="carousel-inner">
@@ -253,9 +96,52 @@
                                     <button type="button" class="btn btn-default get">Get it now</button>
                                 </div>
                                 <div class="col-sm-6">
-                                    <img src="images/home/girl1.jpg" class="girl img-responsive" alt="" />
-                                    <img src="images/home/pricing.png" class="pricing" alt="" />
+                                    <img src="images/home/ffff.jpg" class="img-fluid girl" alt="" />
+                                    <img src="images/home/new.png" class="img-fluid pricing" alt="" />
                                 </div>
+                                <style>
+                                    .position-relative {
+                                        position: relative;
+                                    }
+
+                                    .girl {
+                                        width: 100%;
+                                        /* Assurez-vous que l'image principale occupe toute la largeur du conteneur */
+                                        max-width: 200px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                        height: auto;
+                                        /* Conserve le ratio d'aspect */
+                                    }
+
+                                    .pricing {
+                                        position: absolute;
+                                        top: 10px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                        right: 10px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                        max-width: 150px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                        height: auto;
+                                        /* Conserve le ratio d'aspect */
+                                    }
+                                </style>
+
+                                <style>
+                                    .girl {
+                                        max-width: 200px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                        height: auto;
+                                        /* Conserve le ratio d'aspect */
+                                    }
+
+                                    .pricing {
+                                        max-width: 150px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                        height: auto;
+                                        /* Conserve le ratio d'aspect */
+                                    }
+                                </style>
+
                             </div>
                             <div class="item">
                                 <div class="col-sm-6">
@@ -265,9 +151,142 @@
                                     <button type="button" class="btn btn-default get">Get it now</button>
                                 </div>
                                 <div class="col-sm-6">
-                                    <img src="images/home/girl2.jpg" class="girl img-responsive" alt="" />
-                                    <img src="images/home/pricing.png" class="pricing" alt="" />
+                                    <img src="images/home/Monitor Gamer.jpg" class="girl img-responsive"
+                                        alt="" />
+                                    <img src="images/home/new.png" class="pricing" alt="" />
                                 </div>
+                                <style>
+                                    .position-relative {
+                                        position: relative;
+                                    }
+
+                                    .girl {
+                                        width: 100%;
+                                        /* Assurez-vous que l'image principale occupe toute la largeur du conteneur */
+                                        max-width: 200px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                        height: auto;
+                                        /* Conserve le ratio d'aspect */
+                                    }
+
+                                    .pricing {
+                                        position: absolute;
+                                        top: 10px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                        right: 10px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                        max-width: 150px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                        height: auto;
+                                        /* Conserve le ratio d'aspect */
+                                    }
+                                </style>
+
+                                <style>
+                                    .girl {
+                                        max-width: 200px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                        height: auto;
+                                        /* Conserve le ratio d'aspect */
+                                    }
+
+                                    .pricing {
+                                        max-width: 150px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                        height: auto;
+                                        /* Conserve le ratio d'aspect */
+                                    }
+                                </style>
+                            </div>
+
+                            <div class="item">
+                                <div class="col-sm-6">
+                                    <h1><span>E</span>-SHOPPER</h1>
+                                    <p>Bonjour le Monde ! Bienvenue dans votre supermarché préféré, le plus populaire
+                                        grâce à la qualité exceptionnelle de nos produits de marque.</p>
+                                    <button type="button" class="btn btn-default get">Get it now</button>
+                                </div>
+                                <div class="col-sm-6 position-relative">
+                                    <img src="images/home/EEE.jpg" class="img-fluid girl" alt="" />
+                                    <img src="images/home/new.png" class="img-fluid pricing" alt="" />
+                                </div>
+
+                                <style>
+                                    .position-relative {
+                                        position: relative;
+                                    }
+
+                                    .girl {
+                                        width: 100%;
+                                        /* Assurez-vous que l'image principale occupe toute la largeur du conteneur */
+                                        max-width: 200px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                        height: auto;
+                                        /* Conserve le ratio d'aspect */
+                                    }
+
+                                    .pricing {
+                                        position: absolute;
+                                        top: 10px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                        right: 10px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                        max-width: 150px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                        height: auto;
+                                        /* Conserve le ratio d'aspect */
+                                    }
+                                </style>
+                            </div>
+
+
+                            <div class="item">
+                                <div class="col-sm-6">
+                                    <h1><span>E</span>-SHOPPER</h1>
+                                    <p>Bonjour le Monde ! Bienvenue dans votre supermarché préféré, le plus populaire
+                                        grâce à la qualité exceptionnelle de nos produits de marque. </p>
+                                    <button type="button" class="btn btn-default get">Get it now</button>
+                                </div>
+                                <div class="col-sm-6">
+                                    <img src="images/home/Nike Air 1 .jpg" class="girl img-responsive"
+                                        alt="" />
+                                    <img src="images/home/new.png" class="pricing" alt="" />
+                                </div>
+                                <style>
+                                    .position-relative {
+                                        position: relative;
+                                    }
+
+                                    .girl {
+                                        width: 100%;
+                                        /* Assurez-vous que l'image principale occupe toute la largeur du conteneur */
+                                    }
+
+                                    .pricing {
+                                        position: absolute;
+                                        top: 10px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                        right: 10px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                        width: 100px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                    }
+                                </style>
+                                <style>
+                                    .girl {
+                                        max-width: 200px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                        height: auto;
+                                        /* Conserve le ratio d'aspect */
+                                    }
+
+                                    .pricing {
+                                        max-width: 150px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                        height: auto;
+                                        /* Conserve le ratio d'aspect */
+                                    }
+                                </style>
                             </div>
 
                             <div class="item">
@@ -278,23 +297,59 @@
                                     <button type="button" class="btn btn-default get">Get it now</button>
                                 </div>
                                 <div class="col-sm-6">
-                                    <img src="images/home/girl3.jpg" class="girl img-responsive" alt="" />
-                                    <img src="images/home/pricing.png" class="pricing" alt="" />
+                                    <img src="images/home/sdfg.jpg" class="girl img-responsive"
+                                        alt="" />
+                                    <img src="images/home/new.png" class="pricing" alt="" />
                                 </div>
+                                <style>
+                                    .position-relative {
+                                        position: relative;
+                                    }
+
+                                    .girl {
+                                        width: 100%;
+                                        /* Assurez-vous que l'image principale occupe toute la largeur du conteneur */
+                                    }
+
+                                    .pricing {
+                                        position: absolute;
+                                        top: 10px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                        right: 10px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                        width: 100px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                    }
+                                </style>
+                                <style>
+                                    .girl {
+                                        max-width: 200px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                        height: auto;
+                                        /* Conserve le ratio d'aspect */
+                                    }
+
+                                    .pricing {
+                                        max-width: 150px;
+                                        /* Ajustez cette valeur selon vos besoins */
+                                        height: auto;
+                                        /* Conserve le ratio d'aspect */
+                                    }
+                                </style>
                             </div>
 
-                        </div>
-
-                        <a href="#slider-carousel" class="left control-carousel hidden-xs" data-slide="prev">
-                            <i class="fa fa-angle-left"></i>
-                        </a>
-                        <a href="#slider-carousel" class="right control-carousel hidden-xs" data-slide="next">
-                            <i class="fa fa-angle-right"></i>
-                        </a>
                     </div>
 
+                    <a href="#slider-carousel" class="left control-carousel hidden-xs" data-slide="prev">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+                    <a href="#slider-carousel" class="right control-carousel hidden-xs" data-slide="next">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
                 </div>
+
             </div>
+        </div>
         </div>
     </section><!--/slider-->
 
@@ -328,7 +383,9 @@
                             <div class="brands-name">
                                 <ul class="nav nav-pills nav-stacked">
                                     @foreach ($types as $type)
-                                        <li><a href="#"> <span class="pull-right">({{ $type->products_count }})</span>{{ $type->type }}</a></li>
+                                        <li><a href="#"> <span
+                                                    class="pull-right">({{ $type->products_count }})</span>{{ $type->type }}</a>
+                                        </li>
                                     @endforeach
                                 </ul>
                             </div>
@@ -345,9 +402,28 @@
                             </div>
                         </div><!--/price-range--> --}}
 
-                        <div class="shipping text-center"><!--shipping-->
-                            <img src="images/home/shipping.jpg" alt="" />
-                        </div><!--/shipping-->
+                        <div class="shipping text-center">
+                            <img src="images/home/Headphone Template Ads.jpg" alt="" class="img-fluid shipping-img" />
+                        </div>
+
+                        <br>
+                        <br>
+
+                        <div class="shipping text-center">
+                            <img src="images/home/Speacial offer 🔥.jpg" alt="" class="img-fluid shipping-img" />
+                        </div>
+
+                        <style>
+                            .shipping-img {
+                                max-width: 100%; /* S'assure que l'image prend toute la largeur de son conteneur */
+                                height: auto; /* Conserve le ratio d'aspect */
+                                border-radius: 10px; /* Ajoute des bordures arrondies */
+                                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Ajoute une ombre pour un effet visuel agréable */
+                            }
+                            .shipping.text-center {
+                                margin-bottom: 20px; /* Ajoute un espace entre les sections d'images */
+                            }
+                        </style>
 
                     </div>
 
@@ -380,27 +456,37 @@
                         <div class="row">
                             @foreach ($products as $index => $product)
                                 <div class="col-sm-4">
-                                    <div class="product-image-wrapper">
+                                    <div class="product-image-wrapper position-relative {{ $product->stock ? '' : 'out-of-stock' }}"
+                                        style="border-radius: 15px; overflow: hidden; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+                                        <img src="images/home/sale.png" class="img-fluid pricing" alt="" />
                                         <div class="single-products">
-                                            <div class="productinfo text-center">
-                                                <img src="{{ asset('storage/' . $product->image) }}" alt="Image du produit" width="100" data-toggle="modal" data-target="#imageModal" data-src="{{ asset('storage/' . $product->image) }}">
-                                                <h2>{{ $product->prixUnit }}
-                                                    {{ $product->devise
-                                                        ? ($product->devise->name == 'Ariary' ? 'Ar' : ($product->devise->name == 'Euro' ? '€' : ($product->devise->name == 'Dollars' ? '$' : $product->devise->name)))
-                                                        : 'Pas de devise' }}
-                                                </h2>
-                                                <p>{{ $product->name }}</p>
-                                                <div class="product-card">
-                                                    <a href="#" class="btn btn-primary add-to-cart" data-id="{{ $product->id }}">
-                                                        <i class="fa fa-shopping-cart"></i> Ajouter au panier
-                                                    </a>
-                                                    <div class="stock-info mt-2">
-                                                        @if ($product->stock)
-                                                            <span class="badge bg-success">Stock disponible : {{ $product->stock->quantity }}</span>
-                                                        @else
-                                                            <span class="badge bg-danger">Stock non disponible</span>
-                                                        @endif
-                                                    </div>
+                                            <div class="productinfo text-center" style="padding: 15px;">
+                                                <img src="{{ asset('storage/' . $product->image) }}"
+                                                    alt="Image du produit" class="img-fluid girl"
+                                                    style="border-radius: 15px; cursor: pointer;" data-toggle="modal"
+                                                    data-target="#imageModal"
+                                                    data-src="{{ asset('storage/' . $product->image) }}"
+                                                    data-name="{{ $product->name }}"
+                                                    data-desc="{{ $product->description }}"
+                                                    data-price="{{ $product->prix_unit }}$ "
+                                                    data-stock="{{ $product->stock ? $product->stock->quantity : 'Non disponible' }}">
+                                                <hr style="border: 1px solid #17b439; width: 80%;">
+                                                <p class="product-name">{{ $product->name }}</p>
+                                                <p class="product-description">{{ $product->description }}</p>
+                                                <p class="product-price">{{ $product->prix_unit }} $</p>
+                                                {{-- <p class="product-stock">
+                                                    {{ $product->stock ? $product->stock->quantity : 'Non disponible' }}
+                                                </p> --}}
+                                                <div class="product-card d-flex justify-content-between align-items-center"
+                                                    style="margin-top: 15px;">
+                                                    @unless (auth()->user() && auth()->user()->role === 'Vendeur')
+                                                        <a href="#" class="btn btn-primary btn-commander"
+                                                            style="border-radius: 15px; font-size: 0.9em; margin-left: auto; padding: 10px 20px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);"
+                                                            data-id="{{ $product->id }}">
+                                                            <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+                                                            Commander
+                                                        </a>
+                                                    @endunless
                                                 </div>
                                             </div>
                                         </div>
@@ -408,14 +494,43 @@
                                 </div>
                             @endforeach
                         </div>
-
-                        <br>
-                        <br>
-
-                    </div><!--features_items-->
-
-
+                    </div>
                 </div>
+
+                <style>
+                    .position-relative {
+                        position: relative;
+                    }
+
+                    .girl {
+                        width: 100%;
+                        /* Assurez-vous que l'image principale occupe toute la largeur du conteneur */
+                        max-width: 200px;
+                        /* Ajustez cette valeur selon vos besoins */
+                        height: auto;
+                        /* Conserve le ratio d'aspect */
+                    }
+
+                    .pricing {
+                        position: absolute;
+                        top: 10px;
+                        /* Ajustez cette valeur selon vos besoins */
+                        right: 10px;
+                        /* Ajustez cette valeur selon vos besoins */
+                        width: 50px;
+                        /* Ajustez cette valeur selon vos besoins */
+                        height: auto;
+                        /* Conserve le ratio d'aspect */
+                    }
+
+                    .product-image-wrapper {
+                        border: 1px solid #ddd;
+                        margin-bottom: 20px;
+                        padding: 10px;
+                        border-radius: 5px;
+                    }
+                </style>
+
             </div>
         </div>
     </section>
@@ -571,21 +686,23 @@
         <div class="footer-bottom">
             <div class="container">
                 <div class="row">
-                    <p class="pull-left">Copyright © 2024 E-SHOPPER Inc. All rights reserved.</p>
+                    <p class="pull-left">Copyright © 2024 E-WorkPro. All rights reserved.</p>
                     <p class="pull-right">Designed by <span><a target="_blank"
-                                href="http://www.themeum.com">Tsimanary</a></span></p>
+                                href="#">Tsimanary</a></span></p>
                 </div>
             </div>
         </div>
 
+
+
     </footer><!--/Footer-->
 
-    <script src="js/jquery.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/jquery.scrollUp.min.js"></script>
-    <script src="js/price-range.js"></script>
-    <script src="js/jquery.prettyPhoto.js"></script>
-    <script src="js/main.js"></script>
+    <script src="{{ asset('js/jquery.js')}}"></script>
+    <script src="{{ asset('js/bootstrap.min.js')}}"></script>
+    <script src="{{ asset('js/jquery.scrollUp.min.js')}}"></script>
+    <script src="{{ asset('js/price-range.js')}}"></script>
+    <script src="{{ asset('js/jquery.prettyPhoto.js')}}"></script>
+    <script src="{{ asset('js/main.js')}}"></script>
 
     <script>
         $('#imageModal').on('show.bs.modal', function(event) {
@@ -638,7 +755,7 @@
 
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script>
+    {{-- <script>
         $(document).ready(function() {
             function updateCartCount() {
                 $.ajax({
@@ -681,13 +798,13 @@
                         } else {
                             $('#cart-message').html(
                                 '<div class="alert alert-danger">Erreur lors de la récupération des articles du panier.</div>'
-                                );
+                            );
                         }
                     },
                     error: function() {
                         $('#cart-message').html(
                             '<div class="alert alert-danger">Erreur lors de la récupération des articles du panier.</div>'
-                            );
+                        );
                     }
                 });
             }
@@ -720,7 +837,7 @@
                     error: function() {
                         $('#cart-message').html(
                             '<div class="alert alert-danger">Erreur lors de l\'ajout au panier.</div>'
-                            );
+                        );
                     }
                 });
             });
@@ -759,8 +876,62 @@
                     error: function() {
                         $('#cart-message').html(
                             '<div class="alert alert-danger">Erreur lors de la modification de la quantité.</div>'
-                            );
+                        );
                     }
+                });
+            });
+        });
+    </script> --}}
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCartCount();
+
+            // Fonction pour charger le compteur du panier au chargement de la page
+            function loadCartCount() {
+                fetch(`{{ route('cart.totalQuantity') }}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        document.getElementById('cart-count').innerText = data.totalQuantity;
+                    })
+                    .catch(error => console.error('Erreur lors du chargement du panier:', error));
+            }
+
+            // Gestion des boutons "Commander"
+            document.querySelectorAll('.btn-commander').forEach(button => {
+                button.addEventListener('click', function(event) {
+                    event.preventDefault();
+
+                    @if (auth()->check())
+                        const id = this.getAttribute('data-id');
+                        fetch(`{{ route('cart.add', ['id' => ':id']) }}`.replace(':id', id), {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRF-TOKEN': document.querySelector(
+                                        'meta[name="csrf-token"]').getAttribute('content')
+                                }
+                            })
+                            .then(response => response.json())
+                            .then(data => {
+                                document.getElementById('cart-count').innerText = data.nb;
+                            })
+                            .catch(error => console.error('Erreur:', error));
+                    @else
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'Non connecté',
+                            text: 'Vous devez être connecté pour commander.',
+                            showConfirmButton: true,
+                            confirmButtonText: 'Se Connecter'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                window.location.href = '{{ route('login') }}';
+                            }
+                        });
+                    @endif
                 });
             });
         });

@@ -18,6 +18,15 @@ class Category extends Model
     {
         return $this->hasMany(Product::class);
     }
+
+    public function client()
+    {
+        return $this->hasMany(Client::class,'category_id');
+    }
+
+
+
+
 }
 
 

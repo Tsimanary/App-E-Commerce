@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class Stock extends Model
 {
     use HasFactory;
+    protected $table = 'stocks';
+
     protected $fillable = ['product_id', 'quantity', 'date_entry','vendeur_id']; // Assurez-vous que 'product_id' est correct
 
     public function produit()

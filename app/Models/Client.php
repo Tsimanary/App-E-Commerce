@@ -10,7 +10,7 @@ class Client extends Model
     use HasFactory;
     protected $table = 'clients';
 
-    protected $fillable = ['name', 'adresse', 'numero', 'email', 'roles_id'];
+    protected $fillable = ['name', 'adresse', 'numero', 'email', 'roles_id','categories_id'];
 
     public function role()
     {
@@ -40,6 +40,15 @@ class Client extends Model
     public function payer()
     {
         return $this->hasMany(Paiement::class,'clients_id');
+    }
+
+    public function categories()
+    {
+        return $this->belongsTo(Category::class,'categories_id');
+    }
+    public function user()
+    {
+        return $this->hasOne(User::class, 'clients_id');
     }
 }
 

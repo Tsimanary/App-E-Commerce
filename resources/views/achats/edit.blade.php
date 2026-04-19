@@ -25,18 +25,6 @@
                         </select>
                     </div>
 
-                    <!-- Sélection du client -->
-                    <div class="form-group">
-                        <label class="col-sm-3 col-form-label">Client</label>
-                        <select name="clients_id" class="form-control" required>
-                            <option value="">--Sélectionnez--</option>
-                            @foreach ($clients as $client)
-                                <option value="{{ $client->id }}" {{ $achat->clients_id == $client->id ? 'selected' : '' }}>
-                                    {{ $client->name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-
                     <div class="form-group">
                         <label class="col-sm-3 col-form-label">Quantité</label>
                         <input type="number" name="quantity" class="form-control"

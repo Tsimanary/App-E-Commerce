@@ -10,11 +10,11 @@ class Vente extends Model
     use HasFactory;
     protected $table = 'ventes';
 
-    protected $fillable = ['clients_id','products_id','vendeur_id'];
+    protected $fillable = ['clients_id','products_id','vendeur_id','quantity','amount','created_at'];
 
     public function client()
     {
-        return $this->belongsTo(Client::class, 'clients_id');
+        return $this->belongsTo(User::class, 'clients_id');
     }
 
     public function produit()

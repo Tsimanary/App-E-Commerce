@@ -24,6 +24,22 @@
     <link rel="stylesheet" href="{{ asset('dash/assets/css/style.css') }}">
     <!-- endinject -->
     <link rel="shortcut icon" href="{{ asset('dash/assets/images/favicon.png') }}" />
+
+    <style>
+        .account-circle {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            border-radius: 50%;
+            background-color: #7ab159;
+            /* Changez cette couleur si nécessaire */
+            color: white;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
 </head>
 
 <body class="with-welcome-text">
@@ -83,20 +99,20 @@
                     <li class="nav-item dropdown d-none d-lg-block user-dropdown">
                         <a class="nav-link" id="UserDropdown" href="#" data-bs-toggle="dropdown"
                             aria-expanded="false">
-                            <img class="img-xs rounded-circle" src="{{ asset('dash/assets/images/faces/face8.jpg') }}"
-                                alt="Profile image"> </a>
+                            {{-- <img class="img-xs rounded-circle" src="{{ asset('dash/assets/images/faces/face8.jpg') }}"
+                                alt="Profile image"> --}}
+                            <div class="account-circle">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}</div>
+                        </a>
+
                         <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="UserDropdown">
                             <div class="dropdown-header text-center">
-                                <img class="img-md rounded-circle"
-                                    src="{{ asset('dash/assets/images/faces/face8.jpg') }}" alt="Profile image">
                                 <!-- Afficher le nom de l'utilisateur connecté -->
                                 <p class="mb-1 mt-3 fw-semibold">{{ Auth::user()->name }}</p>
                                 <!-- Afficher l'email de l'utilisateur connecté -->
                                 <p class="fw-light text-muted mb-0">{{ Auth::user()->email }}</p>
                             </div>
-                            <a class="dropdown-item">
+                            <a class="dropdown-item" href="{{ route('dashboard') }}">
                                 <i class="dropdown-item-icon mdi mdi-account-outline text-primary me-2"></i> Mon Profile
-                                <span class="badge badge-pill badge-danger">1</span>
                             </a>
                             <a class="dropdown-item" href="{{ route('logout') }}"
                                 onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
@@ -132,7 +148,7 @@
 
                     <li class="nav-item nav-category">Gestion de shop</li>
 
-                    @if(Auth::user()->role->role == 'Administrateur')  <!-- Si le rôle est "Admin" -->
+
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('categories.index') }}">
                                 <i class="menu-icon mdi mdi-tag-outline"></i>
@@ -246,66 +262,6 @@
                                 <span class="menu-title">Utilisateurs</span>
                             </a>
                         </li>
-
-                    @elseif(Auth::user()->role->role == 'Vendeur')  <!-- Si le rôle est "Vendeur" -->
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('ventes.index') }}">
-                                <i class="menu-icon mdi mdi-cart-arrow-down"></i>
-                                <span class="menu-title">Ventes</span>
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('produits.index') }}">
-                                <i class="menu-icon mdi mdi-cart"></i>
-                                <span class="menu-title">Produits</span>
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('commandes.index') }}">
-                                <i class="menu-icon mdi mdi-format-list-checks"></i>
-                                <span class="menu-title">Commandes</span>
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('stocks.index') }}">
-                                <i class="menu-icon mdi mdi-label-outline"></i>
-                                <span class="menu-title">Stocks</span>
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('livraisons.index') }}">
-                                <i class="menu-icon mdi mdi-truck-delivery"></i>
-                                <span class="menu-title">Livraisons</span>
-                            </a>
-                        </li>
-
-                    @elseif(Auth::user()->role->role == 'Acheteur')  <!-- Si le rôle est "Acheteur" -->
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('achats.index') }}">
-                                <i class="menu-icon mdi mdi-cart-plus"></i>
-                                <span class="menu-title">Achats</span>
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('commandes.index') }}">
-                                <i class="menu-icon mdi mdi-format-list-checks"></i>
-                                <span class="menu-title">Commandes</span>
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('paiements.index') }}">
-                                <i class="menu-icon mdi mdi-credit-card-outline"></i>
-                                <span class="menu-title">Paiements</span>
-                            </a>
-                        </li>
-
-                    @endif
 
                     <li class="nav-item">
                         <a class="nav-link" href="docs/documentation.html">

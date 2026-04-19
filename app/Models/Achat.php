@@ -13,7 +13,10 @@ class Achat extends Model
     protected $fillable = [
         'products_id',
         'clients_id',
-        'quantity'
+        'quantity',
+        'payment_date',
+        'stripe_payment_id',
+        'amount_paid'
     ];
 
     public function produit()

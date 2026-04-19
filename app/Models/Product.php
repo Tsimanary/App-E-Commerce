@@ -12,14 +12,14 @@ class Product extends Model
     protected $table = 'products';
 
     protected $fillable = [
-        'desc',
-        'category_id',
-        'type_id',
-        'image',
-        'name',
-        'prixUnit',
-        'devise_id',
-        'vendeur_id'
+    'description',
+    'category_id',
+    'type_id',
+    'image',
+    'name',
+    'prix_unit',
+    'devise_id',
+    'vendeur_id'
     ];
 
     public function category()

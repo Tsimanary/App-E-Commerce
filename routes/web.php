@@ -4,6 +4,8 @@ use App\Http\Controllers\AccountController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FrontController;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\FactureController;
 use Illuminate\Support\Facades\Auth;
 use Barryvdh\DomPDF\Facade\Pdf;
 
@@ -22,8 +24,22 @@ Route::get('/', action: [FrontController::class, 'index'])->name('front');
 Route::get('/all-products', action: [FrontController::class, 'productsFront'])->name('all.products');
 Route::get('/products/by-devise', [FrontController::class, 'getProductsByDevise'])->name('products.byDevise');
 Route::post('/cart/clear', [FrontController::class, 'clearCart'])->name('cart.clear');
-Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('auth')->name('dashboard');
 Route::post('/payment', [FrontController::class, 'processPayment'])->name('payment.process');
+Route::get('/profile/{id}', [FrontController::class, 'profil'])->name('profile.show')->middleware('auth');
+Route::put('/profile/{id}', [AccountController::class, 'updateProfile'])->name('profile.update')->middleware('auth');
+
+Route::post('/factures/generate', [FactureController::class, 'generate'])->name('factures.generate');
+Route::post('/produits/add/vendeurs', [FrontController::class, 'produitsVentes'])->name('produits.ventes');
+Route::put('/front/produits/{produit}', [FrontController::class, 'update'])->name('front.produits.update');
+Route::delete('/front/produits/delete/{produit}', [FrontController::class, 'destroyFront'])->name('front.produits.delete');
+
+Route::post('/stock/add/front', [FrontController::class, 'storeStock'])->name('stocks.add.front');
+
+
+
+
+// Route::get('/profil/{id}', [FrontController::class, 'profil'])->name('profil')->middleware('auth');
+
 // Page d'inscription
 Route::get('/register', [AccountController::class, 'register'])->name('register');
 Route::post('/register', [AccountController::class, 'storeRegister'])->name('register.store');
@@ -38,16 +54,36 @@ Route::post('/logout', function () {
     return redirect('/login')->with('success', 'Vous êtes déconnecté avec succès.');
 })->name('logout');
 
+
+//cart
+Route::get('/cart', [CartController::class, 'show'])->name('cart.show');
+Route::post('/cart/add/{id}', [CartController::class, 'addToCart'])->name('cart.add');
+Route::post('/cart/increase/{id}', [CartController::class, 'increaseQuantity'])->name('cart.increase');
+Route::post('/cart/decrease/{id}', [CartController::class, 'decreaseQuantity'])->name('cart.decrease');
+Route::post('/cart/remove/{id}', [CartController::class, 'removeFromCart'])->name('cart.remove');
+Route::get('/cart/total-quantity', [CartController::class, 'getTotalQuantity'])->name('cart.totalQuantity');
+
+
+//stripe
+Route::post('/checkout', [FrontController::class, 'checkout'])->name('checkout');
+Route::get('/success', [FrontController::class, 'success']);
+Route::get('/cancel', [FrontController::class, 'cancel']);
+
+
+
+
 //Users
-Route::get('/users', [DashboardController::class, 'users'])->name('users.index');
 // Modification d'un utilisateur
 // Route::get('/users/{user}/edit', [DashboardController::class, 'editUser'])->name('users.edit');
 // Route::put('/users/{user}', [DashboardController::class, 'updateUser'])->name('users.update');
 
+Route::middleware(['auth', 'admin'])->group(function () {
 // Suppression d'un utilisateur
 Route::delete('/users/{user}', [DashboardController::class, 'destroyUser'])->name('users.destroy');
-Route::put('/profile/update/{id}', [AccountController::class, 'update'])->name('profile.update');
+// Route::put('/profile/update/{id}', [AccountController::class, 'update'])->name('profile.update');
+Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('auth')->name('dashboard');
 
+Route::get('/users', [DashboardController::class, 'users'])->name('users.index');
 
 // Catégories
 Route::get('/categories', [DashboardController::class, 'categories'])->name('categories.index');
@@ -149,12 +185,12 @@ Route::delete('/stocks/{stock}', [DashboardController::class, 'stocksDestroy'])-
 
 
 //Paniers
-Route::post('/cart/add', [FrontController::class, 'addToCart'])->name('cart.add');
-Route::post('/cart/remove', [FrontController::class, 'removeFromCart'])->name('cart.remove');
-Route::get('/cart/items', [FrontController::class, 'cartItems'])->name('cart.items');
-Route::get('/cart/count', [FrontController::class, 'cartCount'])->name('cart.count');
-Route::post('/cart/modify', [FrontController::class, 'modifyCartQuantity'])->name('cart.modify');
-Route::post('/charge', [FrontController::class, 'charge'])->name('charge');
+// Route::post('/cart/add', [FrontController::class, 'addToCart'])->name('cart.add');
+// Route::post('/cart/remove', [FrontController::class, 'removeFromCart'])->name('cart.remove');
+// Route::get('/cart/items', [FrontController::class, 'cartItems'])->name('cart.items');
+// Route::get('/cart/count', [FrontController::class, 'cartCount'])->name('cart.count');
+// Route::post('/cart/modify', [FrontController::class, 'modifyCartQuantity'])->name('cart.modify');
+// Route::post('/charge', [FrontController::class, 'charge'])->name('charge');
 
 //Commandes
 Route::get('/commandes', [DashboardController::class, 'commandes'])->name('commandes.index');
@@ -183,4 +219,5 @@ Route::delete('/paiements/{paiement}', [DashboardController::class, 'paiementsDe
 
 Route::get('/paiements/{id}/facture', [DashboardController::class, 'generateFacture'])->name('paiements.facture');
 
+});
 

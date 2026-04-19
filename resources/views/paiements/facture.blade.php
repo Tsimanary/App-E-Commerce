@@ -77,11 +77,11 @@
             <p><span class="label">Status :</span> {{ ucfirst($paiement->statusPaiement) }}</p>
         </div>
 
-        <div class="total-amount">
+        {{-- <div class="total-amount">
             <p>Total à payer : {{ number_format($totalPaiement, 2) }}
                 {{ $devise == 'Ariary' ? 'Ar' : ($devise == 'Euro' ? '€' : ($devise == 'Dollars' ? '$' : $devise)) }}
             </p>
-        </div>
+        </div> --}}
 
         <div class="facture-footer">
             <p>Merci de votre achat !</p>

@@ -19,7 +19,6 @@
                                 <th>#</th>
                                 <th>Produit</th>
                                 <th>Client</th> <!-- Nouvelle colonne pour le client -->
-                                <th>Vendeur</th>
                                 <th>Date de Commande</th>
                                 <th>Statut</th>
                                 <th>Actions</th>
@@ -32,7 +31,6 @@
                                     <td>{{ $commande->produit->name ?? 'Produit non disponible' }}</td>
                                     <td>{{ $commande->client ? $commande->client->name : 'Pas de client' }}</td>
                                     <!-- Nom du client -->
-                                    <td>{{ $commande->vendeur ? $commande->vendeur->name : 'Pas de vendeur' }}</td>
                                     <td>{{ \Carbon\Carbon::parse($commande->dateCommande)->format('d/m/Y') }}</td>
                                     <td>{{ ucfirst($commande->statusCommande) }}</td>
                                     <td>

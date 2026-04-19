@@ -26,55 +26,29 @@ use Spatie\LaravelIgnition\Recorders\DumpRecorder\Dump;
 class DashboardController extends Controller {
 
     public function index() {
-        $user = Auth::user();
-        $role = $user->role; // Assurez-vous que la relation user-role est correctement configurée
+        // Récupérer les informations générales
+        $data = [
+            'categories' => Category::all(),
+            'types' => Type::all(),
+            'villes' => Ville::all(),
+            'roles' => Role::all(),
+            'clients' => Client::all(),
+            'vendeurs' => Vendeur::all(),
+            'produits' => Product::all(),
+            'ventes' => Vente::all(),
+            'commandes' => Commande::all(),
+            'achats' => Achat::all(),
+            'paiements' => Paiement::all(),
+            'devices' => Device::all(),
+            'stocks' => Stock::all(),
+            'transports' => Transport::all(),
+            'livraisons' => Livraison::all(),
+            'users' => User::all(),
+        ];
 
-        $data = [];
-
-        switch ($role->role) {
-            case 'Administrateur':
-                $data = [
-                    'categories' => Category::all(),
-                    'types' => Type::all(),
-                    'villes' => Ville::all(),
-                    'roles' => Role::all(),
-                    'clients' => Client::all(),
-                    'vendeurs' => Vendeur::all(),
-                    'produits' => Product::all(),
-                    'ventes' => Vente::all(),
-                    'commandes' => Commande::all(),
-                    'achats' => Achat::all(),
-                    'paiements' => Paiement::all(),
-                    'devices' => Device::all(),
-                    'stocks' => Stock::all(),
-                    'transports' => Transport::all(),
-                    'livraisons' => Livraison::all(),
-                    'users' => User::all(),
-                ];
-                break;
-            case 'Vendeur':
-                $data = [
-                    'profile' => $user,
-                    'ventes' => Vente::where('vendeur_id', $user->id)->count(),
-                    'produits' => Product::where('vendeur_id', $user->id)->count(),
-                    'commandes' => Commande::where('vendeur_id', $user->id)->get(),
-                    'stocks' => Stock::where('vendeur_id', $user->id)->get(),
-                    'livraisons' => Livraison::where('vendeur_id', $user->id)->get(),
-                ];
-                break;
-            case 'Acheteur':
-                $data = [
-                    'profile' => $user,
-                    'achats' => Achat::where('clients_id', $user->id)->get(),
-                    'commandes' => Commande::where('clients_id', $user->id)->get(),
-                    'paiements' => Paiement::where('clients_id', $user->id)->get(),
-                ];
-                break;
-            // Ajoutez d'autres rôles si nécessaire
-        }
-
-        return view('dashboard.index', compact('data', 'role'));
+        return view('dashboard.index', compact('data'));
     }
+
 
 
     //Users
@@ -485,9 +459,9 @@ class DashboardController extends Controller {
     {
 
         $roles = Role::all(); // Récupérer tous les rôles
+        $categories = Category::all();
 
-
-        return view('clients.add', compact('roles')); // Passer les rôles à la vue
+        return view('clients.add', compact('roles','categories')); // Passer les rôles à la vue
     }
 
     public function clientsStore(Request $request)
@@ -498,6 +472,8 @@ class DashboardController extends Controller {
             'numero' => 'required|unique:clients',
             'email' => 'required|unique:clients',
             'roles_id' => 'required|exists:roles, id',
+            'category_id' => 'required|exists:categories,id',
+
         ]);
 
         // Créez le client avec les données validées
@@ -507,9 +483,10 @@ class DashboardController extends Controller {
 
     public function clientsEdit( Client $client ) {
         $roles = Role::all();
+        $categories = Category::all();
 
         // Envoyez le client et les rôles à la vue
-        return view( 'clients.edit', compact( 'client', 'roles' ) );
+        return view( 'clients.edit', compact( 'client', 'roles','categories' ) );
     }
 
     public function clientsUpdate( Request $request, Client $client ) {
@@ -519,9 +496,10 @@ class DashboardController extends Controller {
             'numero' => 'required|unique:clients, numero, ' . $client->id,
             'email' => 'required|unique:clients, email, ' . $client->id,
             'roles_id' => 'required|exists:roles, id',
+            'category_id' => 'required|exists:categories,id',
         ] );
 
-        $client->update($request->only(['name', 'adresse', 'numero', 'email', 'roles_id']));
+        $client->update($request->only(['name', 'adresse', 'numero', 'email', 'roles_id','category_id']));
         return redirect()->route( 'clients.index' )->with( 'success', 'Client mis à jour avec succès.' );
     }
 
@@ -534,9 +512,7 @@ class DashboardController extends Controller {
 
     //Produits
     public function produits() {
-        $user = Auth::user();
         $products = Product::with(['category', 'type', 'devise'])
-                    ->where('vendeur_id', $user->id)
                     ->paginate(10); // Utiliser paginate(10) pour la pagination
 
         return view('produits.index', compact('products'));
@@ -554,9 +530,9 @@ class DashboardController extends Controller {
 
     public function produitsStore(Request $request) {
         $request->validate([
-            'desc' => 'required|unique:products',
+            'description' => 'required|unique:products',
             'name' => 'required|unique:products',
-            'prixUnit' => 'required|numeric',
+            'prix_unit' => 'required|numeric',
             'category_id' => 'required|exists:categories,id',
             'type_id' => 'required|exists:types,id',
             'devise_id' => 'required|exists:devices,id',
@@ -568,9 +544,9 @@ class DashboardController extends Controller {
             $path = $file->store('image/products', 'public');
 
             Product::create([
-                'desc' => $request->desc,
+                'description' => $request->description,
                 'name' => $request->name,
-                'prixUnit' => $request->prixUnit,
+                'prix_unit' => $request->prix_unit,
                 'category_id' => $request->category_id,
                 'type_id' => $request->type_id,
                 'devise_id' => $request->devise_id,
@@ -596,16 +572,16 @@ public function produitsUpdate( Request $request, $id ) {
     $produit = Product::findOrFail( $id );
 
     $request->validate( [
-        'desc' => 'nullable|unique:products,desc,' . $id,
+        'description' => 'nullable|unique:products,description,' . $id,
         'name' => 'nullable|unique:products,name,' . $id,
-        'prixUnit' => 'required|numeric',
+        'prix_unit' => 'required|numeric',
         'category_id' => 'required|exists:categories,id',
         'type_id' => 'required|exists:types,id',
         'devise_id' => 'required|exists:devices,id',
         'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
     ] );
 
-    $data = $request->only( [ 'desc', 'prixUnit', 'category_id', 'type_id', 'devise_id', 'name' ] );
+    $data = $request->only( [ 'description', 'prix_unit', 'category_id', 'type_id', 'devise_id', 'name' ] );
 
     if ( $request->hasFile( 'image' ) ) {
         $file = $request->file( 'image' );
@@ -624,13 +600,10 @@ public function produitsDestroy( $id ) {
     return redirect()->route( 'produits.index' )->with( 'success', 'Produit supprimé avec succès.' );
 }
 
+
 // Ventes
-
 public function ventes() {
-    $user = Auth::user();
-
     $ventes = Vente::with( [ 'produit.devise', 'client' ] )
-              ->where('vendeur_id', $user->id)
               ->paginate( 10 );
 
     return view( 'ventes.index', compact( 'ventes' ) );
@@ -644,18 +617,23 @@ public function ventesAdd() {
     return view( 'ventes.add', compact( 'clients', 'produits' ) );
 }
 
-public function ventesStore( Request $request ) {
-    $request->validate( [
+public function ventesStore(Request $request) {
+    $request->validate([
         'clients_id' => 'required|exists:clients,id',
         'products_id' => 'required|exists:products,id',
-        // Validation pour products_id
 
-    ] );
+    ]);
 
-    Vente::create( $request->all());
+    // Créez une nouvelle entrée de vente avec vendeur_id inclus
+    Vente::create([
+        'clients_id' => $request->clients_id,
+        'products_id' => $request->products_id,
+        'vendeur_id' => Auth::id(), // Assignez l'ID du vendeur connecté
+    ]);
 
-    return redirect()->route( 'ventes.index' )->with( 'success', 'Vente créée avec succès.' );
+    return redirect()->route('ventes.index')->with('success', 'Vente créée avec succès.');
 }
+
 
 // Afficher le formulaire pour modifier une vente
 
@@ -689,16 +667,17 @@ public function ventesDestroy( Vente $vente ) {
 }
 
 //Achats
-
 public function achats() {
-    $achats = Achat::with( [ 'produit.devise', 'client' ] )->paginate( 10 );
+
+       $achats = Achat::with( [ 'produit.devise', 'client' ] )
+                    ->paginate(10); // Utiliser paginate(10) pour la pagination
+
     // Par exemple, pour paginer 10 achats par page
     return view( 'achats.index', compact( 'achats' ) );
 
 }
 
 // Afficher le formulaire pour ajouter un nouvel achat
-
 public function achatsAdd() {
     $produits = Product::all();
     $clients = Client::all();
@@ -711,7 +690,6 @@ public function achatsAdd() {
 public function achatsStore( Request $request ) {
     $request->validate( [
         'products_id' => 'required|exists:products,id',
-        'clients_id' => 'required|exists:clients,id',
         'quantity' => 'required|integer|min:1',
 
     ] );
@@ -727,8 +705,8 @@ public function achatsStore( Request $request ) {
         // Enregistrement de l'achat
             Achat::create([
                 'products_id' => $request->products_id,
-                'clients_id' => $request->clients_id,
                 'quantity' => $request->quantity,
+                'clients_id' => Auth::id(),
 
             ]);
 
@@ -752,13 +730,17 @@ public function achatsEdit( Achat $achat ) {
 
 public function achatsUpdate( Request $request, Achat $achat ) {
     $request->validate( [
-        'products_id' => 'required|exists:products,id', // Validation pour s'assurer que le produit existe
-            'clients_id' => 'required|exists:clients, id',
+            'products_id' => 'required|exists:products,id', // Validation pour s'assurer que le produit existe
             'quantity' => 'required|integer|min:1', // Validation pour la quantité
 
         ] );
 
-        $achat->update( $request->all() );
+        // $achat->update( $request->all() );
+        $achat->update( [
+            'products_id' => $request->products_id,
+            'quantity' => $request->quantity,
+            'clients_id' => Auth::id(),
+        ] );
         // Mettre à jour l'achat avec les données du formulaire
         return redirect()->route( 'achats.index' )->with( 'success', 'Achat mis à jour avec succès.' );
     }
@@ -775,7 +757,8 @@ public function achatsUpdate( Request $request, Achat $achat ) {
 
     //Stocks
     public function stocks() {
-        $stocks = Stock::with( 'produit' )->paginate( 10 );
+        $stocks = Stock::with( [ 'produit'] )
+                        ->paginate( 10 );
         // Pagination des stocks
         return view( 'stocks.index', compact( 'stocks' ) );
     }
@@ -791,12 +774,17 @@ public function achatsUpdate( Request $request, Achat $achat ) {
     // Stocker un nouveau stock
     public function stocksStore( Request $request ) {
         $request->validate( [
-                'product_id' => 'required|exists:products, id', // Validation pour s'assurer que le produit existe
+        'product_id' => 'required|exists:products,id', // Validation pour s'assurer que le produit existe
         'quantity' => 'required|integer|min:1', // Validation pour la quantité
         'date_entry' => 'required|date', // Validation pour la date
     ] );
 
-    Stock::create( $request->all() );
+    Stock::create([
+        'product_id' => $request->product_id,
+        'quantity' => $request->quantity,
+        'date_entry' => $request->date_entry,
+        'vendeur_id' => Auth::id(),
+    ]);
     // Créer un nouveau stock avec les données du formulaire
     return redirect()->route( 'stocks.index' )->with( 'success', 'Stock ajouté avec succès.' );
 }
@@ -837,7 +825,9 @@ public function stocksUpdate( Request $request, Stock $stock ) {
     public function commandes()
     {
         $commandes = Commande::paginate(10);
+
         return view('commandes.index', compact('commandes'));
+
     }
 
     // Afficher le formulaire d'ajout d'une nouvelle commande
@@ -857,9 +847,8 @@ public function stocksUpdate( Request $request, Stock $stock ) {
         $request->validate([
             'dateCommande' => 'required|date',
             'statusCommande' => 'required|string|max:255',
-            'products_id' => 'required|exists:products, id',
-            'vendeur_id' => 'required|exists:vendeurs, id',
-            'clients_id' => 'required|exists:clients, id', // Validation pour clients_id
+            'products_id' => 'required|exists:products,id',
+            'clients_id' => 'required|exists:clients,id', // Validation pour clients_id
         ]);
 
         // Création de la commande
@@ -867,8 +856,9 @@ public function stocksUpdate( Request $request, Stock $stock ) {
             'dateCommande' => $request->dateCommande,
             'statusCommande' => $request->statusCommande,
             'products_id' => $request->products_id,
-            'vendeur_id' => $request->vendeur_id,
-            'clients_id' => $request->clients_id, // Inclure clients_id
+            'clients_id' => $request->clients_id,
+            'vendeur_id' => Auth::id(),
+
         ]);
 
         return redirect()->route('commandes.index')->with('success', 'Commande ajoutée avec succès');
@@ -892,7 +882,6 @@ public function stocksUpdate( Request $request, Stock $stock ) {
             'dateCommande' => 'required|date',
             'statusCommande' => 'required|string|max:255',
             'products_id' => 'required|exists:products,id',
-            'vendeur_id' => 'required|exists:vendeurs,id',
             'clients_id' => 'required|exists:clients,id', // Validation pour clients_id
         ] );
 
@@ -901,8 +890,8 @@ public function stocksUpdate( Request $request, Stock $stock ) {
             'dateCommande' => $request->dateCommande,
             'statusCommande' => $request->statusCommande,
             'products_id' => $request->products_id,
-            'vendeur_id' => $request->vendeur_id,
-            'clients_id' => $request->clients_id, // Inclure clients_id
+            'clients_id' => $request->clients_id,
+            'vendeur_id' => Auth::id(),
         ] );
 
         return redirect()->route( 'commandes.index' )->with( 'success', 'Commande mise à jour avec succès' );
@@ -915,10 +904,12 @@ public function stocksUpdate( Request $request, Stock $stock ) {
         return redirect()->route( 'commandes.index' )->with( 'success', 'Commande supprimée avec succès' );
     }
 
-    //Livraison
 
+    //Livraison
     public function livraisons() {
+
         $livraisons = Livraison::paginate( 10 );
+
         return view( 'livraisons.index', compact( 'livraisons' ) );
     }
 
@@ -948,6 +939,7 @@ public function stocksUpdate( Request $request, Stock $stock ) {
             'clients_id' => $request->clients_id,
             'villes_id' => $request->villes_id,
             'transports_id' => $request->transports_id,
+            'vendeur_id' => Auth::id(),
         ] );
         return redirect()->route( 'livraisons.index' )->with( 'success', 'Livraison ajoutée avec succès' );
     }
@@ -978,6 +970,7 @@ public function stocksUpdate( Request $request, Stock $stock ) {
             'clients_id' => $request->clients_id,
             'villes_id' => $request->villes_id,
             'transports_id' => $request->transports_id,
+            'vendeur_id' => Auth::id(),
 
         ] );
 
@@ -990,8 +983,8 @@ public function stocksUpdate( Request $request, Stock $stock ) {
     }
 
     //Paiements
-
     public function paiements() {
+
         $payements = Paiement::with( [ 'produit.devise', 'achat' ] )->paginate( 10 );
         return view( 'paiements.index', compact( 'payements', ) );
     }
@@ -1003,25 +996,36 @@ public function stocksUpdate( Request $request, Stock $stock ) {
         return view( 'paiements.add', compact( 'produits', 'clients', 'achats' ) );
     }
 
-    public function paiementsStore( Request $request ) {
-        $request->validate( [
+    public function paiementsStore(Request $request) {
+        $request->validate([
             'datePaiement' => 'required|date',
             'statusPaiement' => 'required|string|max:255',
             'products_id' => 'required|exists:products,id',
             'clients_id' => 'required|exists:clients,id',
             'achats_id' => 'required|exists:achats,id',
+        ]);
 
-        ] );
+        // Récupérer l'achat correspondant pour obtenir la quantité et le prix unitaire
+        $achat = Achat::findOrFail($request->achats_id);
+        $quantite = $achat->quantity;
+        $prixUnitaire = $achat->prix_unitaire;
 
-        Paiement::create( [
+        // Calculer le total du paiement
+        $totalPaiement = $quantite * $prixUnitaire;
+
+        Paiement::create([
             'datePaiement' => $request->datePaiement,
             'statusPaiement' => $request->statusPaiement,
             'products_id' => $request->products_id,
             'clients_id' => $request->clients_id,
             'achats_id' => $request->achats_id,
-        ] );
-        return redirect()->route( 'paiements.index' )->with( 'success', 'Paiements ajoutée avec succès' );
+            'totalPaiement' => $totalPaiement, // Ajouter le champ calculé
+        ]);
+
+        return redirect()->route('paiements.index')->with('success', 'Paiement ajouté avec succès');
     }
+
+
 
     public function paiementsEdit( Paiement $paiement ) {
         $produits = Product::all();
